@@ -9,6 +9,15 @@ import numpy as np
 import imageio
 from dqn import DQN
 
+# The 'spaces' package is only meaningful on Hugging Face Spaces (ZeroGPU hardware).
+# Fall back to a no-op decorator when running locally/elsewhere so this file works everywhere.
+try:
+    import spaces
+    gpu_decorator = spaces.GPU(duration=30)
+except ImportError:
+    def gpu_decorator(func):
+        return func
+
 MODEL_PATH = "runs/best-model-FlappyBird-v0.pt"
 device = "cpu"  # Spaces free tier is CPU-only, and this network is tiny anyway
 
@@ -23,6 +32,7 @@ policy_dqn.load_state_dict(torch.load(MODEL_PATH, map_location=device))
 policy_dqn.eval()
 
 
+@gpu_decorator
 def play_episode():
     """Run one greedy episode, capture frames, return a video file + pipe count."""
     env = gym.make("FlappyBird-v0", render_mode="rgb_array")
