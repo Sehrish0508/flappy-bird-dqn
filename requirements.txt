@@ -1,0 +1,7 @@
+gradio
+gymnasium
+flappy-bird-gymnasium
+torch
+imageio
+imageio-ffmpeg
+numpy
